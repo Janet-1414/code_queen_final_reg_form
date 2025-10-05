@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        label .required {
+            color: #ef4444;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input.error,
+        select.error {
+            border-color: #ef4444;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.85em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .password-strength {
+            margin-top: 10px;
+        }
+
+        .strength-bars {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 5px;
+        }
+
+        .strength-bar {
+            height: 6px;
+            flex: 1;
+            background: #e5e7eb;
+            border-radius: 3px;
+            transition: background 0.3s;
+        }
+
+        .strength-bar.active {
+            background: #10b981;
+        }
+
+        .strength-bar.weak {
+            background: #ef4444;
+        }
+
+        .strength-bar.fair {
+            background: #f59e0b;
+        }
+
+        .strength-bar.good {
+            background: #eab308;
+        }
+
+        .strength-bar.strong {
+            background: #10b981;
+        }
+
+        .strength-text {
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        .file-upload {
+            position: relative;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border: 2px dashed #e5e7eb;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f9fafb;
+        }
+
+        .file-label:hover {
+            border-color: #667eea;
+            background: #eef2ff;
+        }
+
+        .file-name {
+            color: #666;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: start;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+            margin-top: 2px;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .terms-link {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert.show {
+            display: flex;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            border: 1px solid #10b981;
+            color: #065f46;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            border: 1px solid #ef4444;
+            color: #991b1b;
+        }
+
+        .signin-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .signin-link a {
+            color: #667eea;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Create Account</h1>
+            <p>Fill in your details to get started</p>
+        </div>
+
+        <div id="alertBox" class="alert"></div>
+
+        <form id="registrationForm" enctype="multipart/form-data">
+            <!-- Name -->
+            <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name">
+                <div class="error-message" id="nameError">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828843.png" alt="Error" width="16">
+                    <span class="error-text"></span>
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@example.com">
+                <div class="error-message" id="emailError">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828843.png" alt="Error" width="16">
+                    <span class="error-text"></span>
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password <span class="required">*</span></label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" placeholder="Enter a strong password">
+                    <button type="button" class="toggle-password" onclick="togglePassword('password')">
+                        <img src="https://cdn-icons-png.flaticon.com/512/159/159604.png" alt="Show/Hide" width="20">
+                    </button>
+                </div>
+                <div class="password-strength" id="passwordStrength" style="display: none;">
+                    <div class="strength-bars">
+                        <div class="strength-bar" id="bar1"></div>
+                        <div class="strength-bar" id="bar2"></div>
+                        <div class="strength-bar" id="bar3"></div>
+                        <div class="strength-bar" id="bar4"></div>
+                    </div>
+                    <div class="strength-text" id="strengthText"></div>
+                </div>
+                <div class="error-message" id="passwordError">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828843.png" alt="Error" width="16">
+                    <span class="error-text"></span>
+                </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                <div class="password-wrapper">
+                    <input type="password" id="confirmPassword" name="confirmPassword"
+                        placeholder="Re-enter your password">
+                    <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">
+                        <img src="https://cdn-icons-png.flaticon.com/512/159/159604.png" alt="Show/Hide" width="20">
+                    </button>
+                </div>
+                <div class="error-message" id="confirmPasswordError">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828843.png" alt="Error" width="16">
+                    <span class="error-text"></span>
+                </div>
+            </div>
+
+            <!-- Mobile Number -->
+            <div class="form-group">
+                <label for="mobile">Mobile Number <span class="required">*</span></label>
+                <input type="tel" id="mobile" name="mobile" placeholder="07XXXXXXXX">
+                <div class="error-message" id="mobileError">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828843.png" alt="Error" width="16">
+                    <span class="error-text"></span>
+                </div>
+            </div>
+
+            <!-- Language -->
+            <div class="form-group">
+                <label for="language">Language <span class="required">*</span></label>
+                <select id="language" name="language">
+                    <option value="">Select a language</option>
+                    <option value="english">English</option>
+                    <option value="spanish">Spanish</option>
+                    <option value="french">French</option>
+                    <option value="german">German</option>
+                    <option value="mandarin">Mandarin</option>
+                </select>
+                <div class="error-message" id="languageError">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828843.png" alt="Error" width="16">
+                    <span class="error-text"></span>
+                </div>
+            </div>
+
+            <!-- File Upload -->
+            <div class="form-group">
+                <label>Attachment (JPG, PNG, PDF, ZIP)</label>
+                <div class="file-upload">
+                    <input type="file" id="file" name="file" class="file-input" accept=".jpg,.jpeg,.png,.pdf,.zip">
+                    <label for="file" class="file-label">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828919.png" alt="Attachment" width="20">
+                        <span class="file-name">Click to upload file</span>
+                    </label>
+                </div>
+                <div class="error-message" id="fileError">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828843.png" alt="Error" width="16">
+                    <span class="error-text"></span>
+                </div>
+            </div>
+
+            <!-- Gender -->
+            <div class="form-group">
+                <label>Gender <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="gender" value="male">
+                        <span>Male</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="gender" value="female">
+                        <span>Female</span>
+                    </label>
+                </div>
+                <div class="error-message" id="genderError">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828843.png" alt="Error" width="16">
+                    <span class="error-text"></span>
+                </div>
+            </div>
+
+            <!-- Terms -->
+            <div class="form-group">
+                <label class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms">
+                    <span>I agree to the <span class="terms-link">Terms of Use</span> and <span
+                            class="terms-link">Privacy Policy</span></span>
+                </label>
+                <div class="error-message" id="termsError">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828843.png" alt="Error" width="16">
+                    <span class="error-text"></span>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">Register Now</button>
+        </form>
+
+        <div class="signin-link">
+            Already have an account? <a href="#">Sign In</a>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const alertBox = document.getElementById('alertBox');
+        const fileInput = document.getElementById('file');
+        const fileName = document.querySelector('.file-name');
+        const passwordInput = document.getElementById('password');
+
+        // File upload display
+        fileInput.addEventListener('change', function () {
+            if (this.files && this.files[0]) {
+                fileName.textContent = this.files[0].name;
+            } else {
+                fileName.textContent = 'Click to upload file';
+            }
+        });
+
+        // Password strength calculator
+        passwordInput.addEventListener('input', function () {
+            const password = this.value;
+            const strengthDiv = document.getElementById('passwordStrength');
+            if (password.length === 0) {
+                strengthDiv.style.display = 'none';
+                return;
+            }
+            strengthDiv.style.display = 'block';
+
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^a-zA-Z0-9]/.test(password)) strength++;
+
+            const bars = [
+                document.getElementById('bar1'),
+                document.getElementById('bar2'),
+                document.getElementById('bar3'),
+                document.getElementById('bar4')
+            ];
+            bars.forEach((bar, i) => {
+                bar.className = 'strength-bar';
+                if (i < strength) {
+                    const classes = ['weak', 'fair', 'good', 'strong'];
+                    bar.classList.add('active', classes[strength - 1]);
+                }
+            });
+
+            const strengthText = document.getElementById('strengthText');
+            const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+            strengthText.textContent = `Password strength: ${labels[strength]}`;
+        });
+
+        // Toggle password visibility
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        // Show alert
+        function showAlert(message, type) {
+            alertBox.textContent = message;
+            alertBox.className = `alert alert-${type} show`;
+            setTimeout(() => {
+                alertBox.classList.remove('show');
+            }, 5000);
+        }
+
+        // Validation functions
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function validateMobile(mobile) {
+            return /^[0-9]{10}$/.test(mobile);
+        }
+
+        function showError(fieldId, message) {
+            const errorDiv = document.getElementById(fieldId + 'Error');
+            const input = document.getElementById(fieldId) || document.querySelector(`[name="${fieldId}"]`);
+            if (input) input.classList.add('error');
+            if (errorDiv) {
+                errorDiv.querySelector('.error-text').textContent = message;
+                errorDiv.classList.add('show');
+            }
+        }
+
+        function clearError(fieldId) {
+            const errorDiv = document.getElementById(fieldId + 'Error');
+            const input = document.getElementById(fieldId) || document.querySelector(`[name="${fieldId}"]`);
+            if (input) input.classList.remove('error');
+            if (errorDiv) errorDiv.classList.remove('show');
+        }
+
+        function clearAllErrors() {
+            document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+            document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+        }
+
+        // Form submission
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            clearAllErrors();
+
+            const formData = new FormData(form);
+
+            // Handle checkbox correctly for backend
+            formData.set('terms', document.getElementById('terms').checked ? 'true' : 'false');
+
+            //  frontend validation
+            let isValid = true;
+
+            const name = document.getElementById('name').value.trim();
+            if (!name) { showError('name', 'Name is required'); isValid = false; }
+            else if (name.length < 2) { showError('name', 'Name must be at least 2 characters'); isValid = false; }
+
+            const email = document.getElementById('email').value;
+            if (!email) { showError('email', 'Email is required'); isValid = false; }
+            else if (!validateEmail(email)) { showError('email', 'Invalid email format'); isValid = false; }
+
+            const password = document.getElementById('password').value;
+            if (!password) { showError('password', 'Password is required'); isValid = false; }
+            else if (password.length < 8) { showError('password', 'Password must be at least 8 characters'); isValid = false; }
+
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            if (!confirmPassword) { showError('confirmPassword', 'Please confirm your password'); isValid = false; }
+            else if (confirmPassword !== password) { showError('confirmPassword', 'Passwords do not match'); isValid = false; }
+
+            const mobile = document.getElementById('mobile').value;
+            if (!mobile) { showError('mobile', 'Mobile number is required'); isValid = false; }
+            else if (!validateMobile(mobile)) { showError('mobile', 'Mobile number must be 10 digits'); isValid = false; }
+
+            const language = document.getElementById('language').value;
+            if (!language) { showError('language', 'Please select a language'); isValid = false; }
+
+            const gender = document.querySelector('input[name="gender"]:checked');
+            if (!gender) { showError('gender', 'Please select a gender'); isValid = false; }
+
+            const termsChecked = document.getElementById('terms').checked;
+            if (!termsChecked) { showError('terms', 'You must accept the terms and conditions'); isValid = false; }
+
+            const file = fileInput.files[0];
+            if (file) {
+                const validTypes = ['image/jpeg', 'image/png', 'application/pdf', 'application/zip'];
+                if (!validTypes.includes(file.type)) {
+                    showError('file', 'Only JPG, PNG, PDF, or ZIP files are allowed');
+                    isValid = false;
+                }
+            }
+
+            if (!isValid) {
+                showAlert('Please fix all errors before submitting', 'error');
+                return;
+            }
+
+            // Send to backend
+            try {
+                const response = await fetch('http://localhost:3000/api/register', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showAlert(data.message, 'success');
+                    form.reset();
+                    fileName.textContent = 'Click to upload file';
+                    document.getElementById('passwordStrength').style.display = 'none';
+                } else {
+                    showAlert(data.message, 'error');
+
+                    // Highlight email field if email already exists
+                    if (data.message.includes('Email already registered')) {
+                        showError('email', data.message);
+                    }
+                }
+            } catch (err) {
+                showAlert('Network error. Make sure the backend is running.', 'error');
+                console.error(err);
+            }
+        });
+    </script>
+
+</body>
+
+</html>
